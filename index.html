@@ -2582,8 +2582,10 @@
             document.getElementById('custBirthDate').value = '';
         }
         // Dropdowns
-        if (inv.source) document.getElementById('custSource').value = inv.source;
-        if (inv.paymentMode) document.getElementById('custPayment').value = inv.paymentMode;
+        // (a saved value the list doesn't have, e.g. Razorpay from a Shopify order, is added so it isn't lost)
+        const pick = (id, v) => { const el = document.getElementById(id); if (!v) return; if (!Array.from(el.options).some(o => o.value === v)) el.add(new Option(v, v)); el.value = v; };
+        pick('custSource', inv.source);
+        pick('custPayment', inv.paymentMode);
         if (inv.city) document.getElementById('custCity').value = inv.city;
 
         // Items
